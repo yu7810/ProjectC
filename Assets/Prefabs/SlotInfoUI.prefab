@@ -74,8 +74,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4288739839
+  m_fontColor: {r: 1, g: 0.97764516, b: 0.6273585, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -306,8 +306,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 350}
+  m_AnchoredPosition: {x: 0, y: 35.323982}
+  m_SizeDelta: {x: 200, y: 279.3517}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3483207852658058881
 CanvasRenderer:
@@ -381,8 +381,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -85.02374}
-  m_SizeDelta: {x: 200, y: 158.0475}
+  m_AnchoredPosition: {x: 0, y: -41.71823}
+  m_SizeDelta: {x: 200, y: 71.4365}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2777800763364672519
 CanvasRenderer:
@@ -412,7 +412,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Affix
+  m_text: 'Affix 1
+
+    Affix 2
+
+    Affix 3'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d8fbea200aae57e4e91e92b644d6589e, type: 2}
   m_sharedMaterial: {fileID: 6900980959923951672, guid: d8fbea200aae57e4e91e92b644d6589e, type: 2}
@@ -439,7 +443,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
+  m_fontSize: 21.75
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -451,7 +455,7 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 14
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -493,6 +497,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7460903110650013670}
   - component: {fileID: 2818960027669745283}
+  - component: {fileID: 6140619305288998603}
   m_Layer: 5
   m_Name: SlotInfoUI
   m_TagString: Untagged
@@ -536,11 +541,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f304b86c66752745b4c80e3f7e29468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _root: {fileID: 0}
+  _canvasGroup: {fileID: 6140619305288998603}
   _nameText: {fileID: 1715094249963347569}
   _salaryText: {fileID: 8508740020573288966}
   _statsText: {fileID: 8043777195097510349}
   _affixText: {fileID: 6076562231866020350}
+--- !u!225 &6140619305288998603
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2980960260823852217}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &4827630249583077906
 GameObject:
   m_ObjectHideFlags: 0

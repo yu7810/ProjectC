@@ -77,15 +77,13 @@ public class CharacterToken : MonoBehaviour
 
     // ── Hover → paired UI ─────────────────────────────────────────────────────
 
-    private void OnMouseEnter() => CurrentSlot?.PairedUI?.OnHoverEnter();
-    private void OnMouseExit()  => CurrentSlot?.PairedUI?.OnHoverExit();
-
     // ── Drag helpers (called by DragController) ────────────────────────────────
 
-    /// <summary>Hide the paired UI while drag is in progress.</summary>
+    /// <summary>Hide the paired UI and disable colliders while drag is in progress.</summary>
     public void OnDragStart()
     {
         CurrentSlot?.PairedUI?.Clear();
+        SetCollidersEnabled(false);
     }
 
     /// <summary>
@@ -93,23 +91,44 @@ public class CharacterToken : MonoBehaviour
     /// </summary>
     public void OnDragCancelled()
     {
+        SetCollidersEnabled(true);
         if (_model != null)
             CurrentSlot?.PairedUI?.Populate(_model);
     }
 
+    /// <summary>Called by DragController after a successful drop.</summary>
+    public void OnDragDropped()
+    {
+        SetCollidersEnabled(true);
+    }
+
+    private void SetCollidersEnabled(bool enabled)
+    {
+        foreach (var col in GetComponentsInChildren<Collider>(true))
+            col.enabled = enabled;
+    }
+
     // ── Movement ───────────────────────────────────────────────────────────────
+
+    private const float SlotYOffset = 0.64f;
+
+    public static Vector3 TokenPositionFor(BoardSlot slot)
+    {
+        var p = slot.transform.position;
+        return new Vector3(p.x, p.y + SlotYOffset, p.z);
+    }
 
     public void SnapToSlot(BoardSlot slot)
     {
         CurrentSlot = slot;
         if (_snapRoutine != null) StopCoroutine(_snapRoutine);
-        _snapRoutine = StartCoroutine(LerpTo(slot.transform.position, 0.12f));
+        _snapRoutine = StartCoroutine(LerpTo(TokenPositionFor(slot), 0.12f));
     }
 
     public void ReturnToOrigin()
     {
         if (_snapRoutine != null) StopCoroutine(_snapRoutine);
-        _snapRoutine = StartCoroutine(LerpTo(CurrentSlot.transform.position, 0.12f));
+        _snapRoutine = StartCoroutine(LerpTo(TokenPositionFor(CurrentSlot), 0.12f));
         OnDragCancelled();
     }
 

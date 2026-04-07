@@ -47,9 +47,7 @@ public class BoardSlot : MonoBehaviour
             _baseColor = _mat.color;
         }
 
-        // Ensure a collider exists so DragController can raycast onto slots
-        if (!GetComponent<Collider>())
-            gameObject.AddComponent<BoxCollider>();
+
     }
 
     // ── Occupy / Vacate ────────────────────────────────────────────────────────

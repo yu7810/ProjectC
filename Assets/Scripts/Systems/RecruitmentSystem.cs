@@ -97,6 +97,14 @@ public class RecruitmentSystem : MonoBehaviour
         return Rarity.N;
     }
 
+    /// <summary>Returns true if the player has enough gold to buy the employee.</summary>
+    public bool CanAfford(string id)
+    {
+        foreach (var e in MarketPool)
+            if (e.id == id) return CompanySystem.Instance.Gold >= e.salary * 3;
+        return false;
+    }
+
     /// <summary>
     /// Purchases the employee with the given id from the market pool.
     /// Deducts hireCost (salary for one "sign-on" payment).

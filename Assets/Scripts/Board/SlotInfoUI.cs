@@ -22,7 +22,7 @@ public class SlotInfoUI : MonoBehaviour
 {
     // ── Inspector ──────────────────────────────────────────────────────────────
 
-    [SerializeField] private GameObject       _root;          // the panel root to show/hide
+    [SerializeField] private CanvasGroup      _canvasGroup;   // controls visibility without touching SetActive
     [SerializeField] private TextMeshProUGUI  _nameText;
     [SerializeField] private TextMeshProUGUI  _salaryText;
     [SerializeField] private TextMeshProUGUI  _statsText;
@@ -42,9 +42,13 @@ public class SlotInfoUI : MonoBehaviour
         {
             if (AllInstances[i] == null) { AllInstances.RemoveAt(i); continue; }
             var panel = AllInstances[i];
-            // Only act on panels that actually have content
-            if (panel._hasContent)
-                panel.SetVisible(show);
+            if (!panel._hasContent) continue;
+
+            if (show)
+                panel.SetVisible(true);
+            else
+                // Tab 關閉時，若滑鼠正在指著該格就保留顯示
+                panel.SetVisible(panel._hoverVisible);
         }
     }
 
@@ -58,8 +62,8 @@ public class SlotInfoUI : MonoBehaviour
     private void Awake()
     {
         AllInstances.Add(this);
-        // Start hidden
-        if (_root != null) _root.SetActive(false);
+        // Start hidden (alpha only — never touches SetActive)
+        SetVisible(false);
     }
 
     private void OnDestroy()
@@ -118,16 +122,16 @@ public class SlotInfoUI : MonoBehaviour
     /// <summary>Called when hover begins on the paired token (Tab-all OFF only).</summary>
     public void OnHoverEnter()
     {
-        if (!_hasContent || CharacterToken.GlobalShowAll) return;
         _hoverVisible = true;
+        if (!_hasContent || CharacterToken.GlobalShowAll) return;
         SetVisible(true);
     }
 
-    /// <summary>Called when hover ends on the paired token (Tab-all OFF only).</summary>
+    /// <summary>Called when hover ends on the paired token.</summary>
     public void OnHoverExit()
     {
-        if (CharacterToken.GlobalShowAll) return;
         _hoverVisible = false;
+        if (CharacterToken.GlobalShowAll) return;
         SetVisible(false);
     }
 
@@ -135,7 +139,9 @@ public class SlotInfoUI : MonoBehaviour
 
     private void SetVisible(bool visible)
     {
-        if (_root != null) _root.SetActive(visible);
+        if (_canvasGroup == null) return;
+        _canvasGroup.alpha          = visible ? 0.9f : 0f;
+        _canvasGroup.blocksRaycasts = visible;
     }
 
     // ── Rarity / stat helpers (same as RosterRowWidget) ───────────────────────

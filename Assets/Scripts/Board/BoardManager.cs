@@ -211,6 +211,13 @@ public class BoardManager : MonoBehaviour
     /// <summary>Drag a market token to bench or deployment slot to purchase.</summary>
     private void MarketToBoard(CharacterToken token, BoardSlot from, BoardSlot to)
     {
+        // Block purchase if the target slot is already occupied
+        if (to.IsOccupied)
+        {
+            token.ReturnToOrigin();
+            return;
+        }
+
         string buyId = token.EmployeeId;
         bool purchased = RecruitmentSystem.Instance.PurchaseEmployee(buyId);
         if (!purchased)
@@ -228,23 +235,12 @@ public class BoardManager : MonoBehaviour
         var newModel = FindInRoster(buyId);
         if (newModel != null)
         {
-            if (to.IsOccupied)
-            {
-                // Target occupied — find any free bench slot instead
-                var free = FindFreeSlot(_benchSlots);
-                if (free != null) SpawnToken(newModel, free, false);
-                // else roster is full; token is hired but won't show until a slot frees
-            }
-            else
-            {
-                if (to.Zone == SlotZone.Deployment)
-                    EmployeeSystem.Instance.StageEmployee(newModel.id);
+            if (to.Zone == SlotZone.Deployment)
+                EmployeeSystem.Instance.StageEmployee(newModel.id);
 
-                SpawnToken(newModel, to, false);
-            }
+            SpawnToken(newModel, to, false);
         }
 
-        RefreshMarket();
         OnDeploymentChanged?.Invoke();
     }
 
@@ -269,7 +265,7 @@ public class BoardManager : MonoBehaviour
             return;
         }
 
-        var t = Instantiate(_tokenPrefab, slot.transform.position, Quaternion.identity);
+        var t = Instantiate(_tokenPrefab, CharacterToken.TokenPositionFor(slot), Quaternion.identity);
 
         if (isMarket) t.InitMarket(model, slot);
         else          t.Init(model, slot);
